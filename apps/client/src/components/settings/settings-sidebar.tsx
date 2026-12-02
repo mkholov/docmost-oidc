@@ -12,11 +12,9 @@ import {
   IconLock,
   IconKey,
   IconWorld,
-  IconSparkles,
   IconPlug,
   IconHistory,
   IconShieldCheck,
-  IconSpeakerphone,
 } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router-dom";
 import classes from "./settings.module.css";
@@ -33,7 +31,6 @@ import {
   prefetchApiKeys,
   prefetchBilling,
   prefetchGroups,
-  prefetchLicense,
   prefetchScimTokens,
   prefetchShares,
   prefetchSpaces,
@@ -120,13 +117,6 @@ const groupedData: DataGroup[] = [
         role: "admin",
       },
       { label: "Public sharing", icon: IconWorld, path: "/settings/sharing" },
-      // No feature gate: without a license the page lists read-only, with archive and delete
-      {
-        label: "Announcements",
-        icon: IconSpeakerphone,
-        path: "/settings/announcements",
-        role: "admin",
-      },
       {
         label: "Verified pages",
         icon: IconShieldCheck,
@@ -141,33 +131,11 @@ const groupedData: DataGroup[] = [
         role: "admin",
       },
       {
-        label: "AI settings",
-        icon: IconSparkles,
-        path: "/settings/ai",
-        role: "admin",
-      },
-      {
-        label: "Integrations",
-        icon: IconPlug,
-        path: "/settings/integrations",
-        role: "admin",
-      },
-      {
         label: "Audit logs & SIEM",
         icon: IconHistory,
         path: "/settings/audit",
         feature: Feature.AUDIT_LOGS,
         role: "owner",
-      },
-    ],
-  },
-  {
-    heading: "System",
-    items: [
-      {
-        label: "License & Edition",
-        icon: IconKey,
-        path: "/settings/license",
       },
     ],
   },
@@ -218,10 +186,6 @@ export default function SettingsSidebar() {
   };
 
   const menuItems = groupedData.map((group) => {
-    if (group.heading === "System" && (!isAdmin || isCloud())) {
-      return null;
-    }
-
     return (
       <div key={group.heading}>
         <Text c="dimmed" className={classes.linkHeader}>
@@ -246,11 +210,6 @@ export default function SettingsSidebar() {
               break;
             case "Billing":
               prefetchHandler = prefetchBilling;
-              break;
-            case "License & Edition":
-              if (entitlements?.tier !== "free") {
-                prefetchHandler = prefetchLicense;
-              }
               break;
             case "Security & SSO":
               prefetchHandler = () => {
