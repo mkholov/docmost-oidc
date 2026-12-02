@@ -22,6 +22,7 @@ import {
 import { CommentNotificationService } from './services/comment.notification';
 import { PageNotificationService } from './services/page.notification';
 import { VerificationNotificationService } from './services/verification.notification';
+import { CommunityPageVerificationSchedulerService } from '../page-verification/page-verification-scheduler.service';
 import { WsService } from '../../ws/ws.service';
 import {
   AUDIT_SERVICE,
@@ -257,9 +258,12 @@ export class NotificationProcessor
       // eslint-disable-next-line @typescript-eslint/no-require-imports
       eeModule = require('../../ee/page-verification/page-verification-scheduler.service');
     } catch {
-      this.logger.debug(
-        'VERIFICATION_RECONCILE fired but EE scheduler not bundled in this build',
+      // no EE build: use the community scheduler
+      const community = this.moduleRef.get(
+        CommunityPageVerificationSchedulerService,
+        { strict: false },
       );
+      await community?.reconcile();
       return;
     }
 

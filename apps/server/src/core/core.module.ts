@@ -31,6 +31,7 @@ import { SessionModule } from './session/session.module';
 import { OidcModule } from './oidc/oidc.module';
 import { TemplateModule } from './template/template.module';
 import { PageRestrictionModule } from './page-restriction/page-restriction.module';
+import { PageVerificationModule } from './page-verification/page-verification.module';
 import { ClsMiddleware } from 'nestjs-cls';
 
 @Module({
@@ -60,6 +61,7 @@ import { ClsMiddleware } from 'nestjs-cls';
     OidcModule,
     TemplateModule,
     PageRestrictionModule,
+    PageVerificationModule,
   ],
 })
 export class CoreModule implements NestModule {

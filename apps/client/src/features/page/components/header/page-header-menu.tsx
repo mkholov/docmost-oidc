@@ -15,6 +15,7 @@ import {
   IconPaperclip,
   IconPresentation,
   IconPrinter,
+  IconRosetteDiscountCheck,
   IconStar,
   IconStarFilled,
   IconTrash,
@@ -52,10 +53,8 @@ import PageAttachmentsModal from "@/features/attachments/components/page-attachm
 import PresentationModal from "@/features/editor/components/presentation/presentation-modal.tsx";
 import { useTimeAgo } from "@/hooks/use-time-ago.tsx";
 import { PageShareButton } from "@/features/page-restriction/components/page-share-button.tsx";
-import {
-  PageVerificationMenuItem,
-  PageVerificationModal,
-} from "@/ee/page-verification";
+import { PageVerificationModal } from "@/features/page-verification/components/page-verification-modal.tsx";
+import { PageVerificationBadge } from "@/features/page-verification/components/page-verification-badge.tsx";
 import {
   useFavoriteIds,
   useAddFavoriteMutation,
@@ -120,6 +119,10 @@ export default function PageHeaderMenu({ readOnly }: PageHeaderMenuProps) {
 
       {!readOnly && !page?.isBase && (
         <PageEditModeToggle size="xs" pageId={page?.id} />
+      )}
+
+      {!page?.isBase && (
+        <PageVerificationBadge pageId={page?.id} />
       )}
 
       <PageShareButton readOnly={readOnly} />
@@ -368,11 +371,13 @@ function PageActionMenu({ readOnly }: PageActionMenuProps) {
             </Menu.Item>
           )}
 
-          {!readOnly && !page?.isBase && (
-            <PageVerificationMenuItem
-              pageId={page?.id}
+          {!page?.isBase && (
+            <Menu.Item
+              leftSection={<IconRosetteDiscountCheck size={16} />}
               onClick={openVerificationModal}
-            />
+            >
+              {t("Page verification")}
+            </Menu.Item>
           )}
 
           <Menu.Divider />
