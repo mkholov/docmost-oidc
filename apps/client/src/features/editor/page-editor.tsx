@@ -398,6 +398,7 @@ function CollabPageEditor({
         scrollMargin: 80,
         attributes: {
           "aria-label": t("Page content"),
+          spellcheck: "false",
         },
         handleDOMEvents: {
           keydown: (_view, event) => {
@@ -657,6 +658,7 @@ function StaticPageEditor({
     editorProps: {
       attributes: {
         "aria-label": ariaLabel,
+        spellcheck: "false",
       },
     },
   });

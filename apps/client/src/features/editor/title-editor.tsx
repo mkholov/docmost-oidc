@@ -118,6 +118,7 @@ export function TitleEditor({
     editorProps: {
       attributes: {
         "aria-label": t("Page title"),
+        spellcheck: "false",
       },
       handleDOMEvents: {
         keydown: (_view, event) => {
