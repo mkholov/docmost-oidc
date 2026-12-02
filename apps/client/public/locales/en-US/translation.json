@@ -2500,5 +2500,6 @@
   "Enable verification": "Enable verification",
   "You do not have permission to set up verification for this page.": "You do not have permission to set up verification for this page.",
   "Any status": "Any status",
-  "No verified pages yet. Open a page and choose “Verify page” in its menu.": "No verified pages yet. Open a page and choose “Verify page” in its menu."
+  "No verified pages yet. Open a page and choose “Verify page” in its menu.": "No verified pages yet. Open a page and choose “Verify page” in its menu.",
+  "This page has restricted access. Publishing makes it readable by anyone with the link.": "This page has restricted access. Publishing makes it readable by anyone with the link."
 }

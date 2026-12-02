@@ -10,8 +10,7 @@ import { usePageQuery } from "@/features/page/queries/page-query";
 import { useShareForPageQuery } from "@/features/share/queries/share-query";
 import { useSpaceQuery } from "@/features/space/queries/space-query";
 import { workspaceAtom } from "@/features/user/atoms/current-user-atom";
-// public sharing is a free feature; its tab is reused unchanged
-import { PublishTab } from "@/ee/page-permission/components/publish-tab";
+import { PagePublishTab } from "./page-publish-tab.tsx";
 import { PageAccessTab } from "./page-access-tab.tsx";
 
 /**
@@ -74,7 +73,7 @@ export function PageShareButton({ readOnly }: { readOnly?: boolean }) {
           </Tabs.Panel>
           <Tabs.Panel value="publish">
             {pageId && (
-              <PublishTab
+              <PagePublishTab
                 pageId={pageId}
                 readOnly={readOnly}
                 isRestricted={isRestricted}

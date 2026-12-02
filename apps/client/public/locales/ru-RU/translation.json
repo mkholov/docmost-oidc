@@ -2440,5 +2440,6 @@
   "Enable verification": "Включить проверку",
   "You do not have permission to set up verification for this page.": "У вас нет прав настраивать проверку этой страницы.",
   "Any status": "Любой статус",
-  "No verified pages yet. Open a page and choose “Verify page” in its menu.": "Проверенных страниц пока нет. Откройте страницу и выберите «Проверка страницы» в её меню."
+  "No verified pages yet. Open a page and choose “Verify page” in its menu.": "Проверенных страниц пока нет. Откройте страницу и выберите «Проверка страницы» в её меню.",
+  "This page has restricted access. Publishing makes it readable by anyone with the link.": "Доступ к странице ограничен. После публикации её сможет прочитать любой, у кого есть ссылка."
 }
