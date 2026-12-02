@@ -73,9 +73,14 @@ const MfaSetupRequiredPage = lazyWithPrefetch(() =>
   })),
 );
 const SpaceTrash = lazyWithPrefetch(() => import("@/pages/space/space-trash.tsx"));
-const UserApiKeys = lazyWithPrefetch(() => import("@/ee/api-key/pages/user-api-keys"));
+const UserApiKeys = lazyWithPrefetch(() =>
+  import("@/features/api-key/pages/api-keys-page.tsx").then((m) => ({ default: m.UserApiKeysPage })),
+);
 const WorkspaceApiKeys = lazyWithPrefetch(
-  () => import("@/ee/api-key/pages/workspace-api-keys"),
+  () =>
+    import("@/features/api-key/pages/api-keys-page.tsx").then((m) => ({
+      default: m.WorkspaceApiKeysPage,
+    })),
 );
 const AiSettings = lazyWithPrefetch(() => import("@/ee/ai/pages/ai-settings.tsx"));
 const BasePage = lazyWithPrefetch(() => import("@/ee/base/pages/base-page.tsx"));

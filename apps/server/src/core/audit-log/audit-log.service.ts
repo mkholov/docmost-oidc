@@ -11,6 +11,9 @@ import {
 } from '../../integrations/audit/audit.service';
 import { AuditLogListDto, RetentionSettingsDto } from './audit-log.dto';
 
+/** escape LIKE wildcards (Postgres default escape character is \) */
+const escapeLike = (v: string) => v.replace(/[\\%_]/g, (c) => '\\' + c);
+
 export const DEFAULT_AUDIT_RETENTION_DAYS = 365;
 export const DEFAULT_TRASH_RETENTION_DAYS = 30;
 
@@ -52,7 +55,7 @@ export class AuditLogService {
     if (dto.event) {
       // "page." matches the whole group
       q = dto.event.endsWith('.')
-        ? q.where('a.event', 'like', `${dto.event.replace(/[%_]/g, '')}%`)
+        ? q.where('a.event', 'like', `${escapeLike(dto.event)}%`)
         : q.where('a.event', '=', dto.event);
     }
     if (dto.resourceType) q = q.where('a.resourceType', '=', dto.resourceType);

@@ -16,6 +16,7 @@ import { FastifyRequest } from 'fastify';
 import { extractBearerTokenFromHeader, isUserDisabled } from '../../../common/helpers';
 import { ModuleRef } from '@nestjs/core';
 
+import { CommunityApiKeyService } from '../../api-key/api-key.service';
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   private logger = new Logger('JwtStrategy');
@@ -120,7 +121,13 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
       return ApiKeyService.validateApiKey(payload);
     }
 
-    throw new UnauthorizedException('Enterprise API Key module missing');
+    // no EE build: community API keys
+    const community = this.moduleRef.get(CommunityApiKeyService, {
+      strict: false,
+    });
+    if (community) return community.validateApiKey(payload);
+
+    throw new UnauthorizedException('API Key module missing');
   }
 
   private async validateOAuthToken(req: any, payload: JwtOAuthPayload) {

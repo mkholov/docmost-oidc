@@ -32,6 +32,7 @@ import { OidcModule } from './oidc/oidc.module';
 import { TemplateModule } from './template/template.module';
 import { PageRestrictionModule } from './page-restriction/page-restriction.module';
 import { PageVerificationModule } from './page-verification/page-verification.module';
+import { CommunityApiKeyModule } from './api-key/api-key.module';
 import { ClsMiddleware } from 'nestjs-cls';
 
 @Module({
@@ -62,6 +63,7 @@ import { ClsMiddleware } from 'nestjs-cls';
     TemplateModule,
     PageRestrictionModule,
     PageVerificationModule,
+    CommunityApiKeyModule,
   ],
 })
 export class CoreModule implements NestModule {

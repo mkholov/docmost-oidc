@@ -10,7 +10,8 @@ import { getWorkspaceMembers } from "@/features/workspace/services/workspace-ser
 import { getLicenseInfo } from "@/ee/licence/services/license-service.ts";
 import { getSsoProviders } from "@/ee/security/services/security-service.ts";
 import { getShares } from "@/features/share/services/share-service.ts";
-import { getApiKeys } from "@/ee/api-key";
+import { listApiKeys } from "@/features/api-key/services/api-key-service";
+import { API_KEYS_KEY } from "@/features/api-key/queries/api-key-query";
 import { getAuditEventTypes } from "@/features/audit-log/services/audit-log-service";
 import { AUDIT_LOG_KEY } from "@/features/audit-log/queries/audit-log-query";
 import { listVerifications } from "@/features/page-verification/services/page-verification-service";
@@ -74,15 +75,15 @@ export const prefetchShares = () => {
 
 export const prefetchApiKeys = () => {
   queryClient.prefetchQuery({
-    queryKey: ["api-key-list", {}],
-    queryFn: () => getApiKeys({}),
+    queryKey: [API_KEYS_KEY, { all: false }],
+    queryFn: () => listApiKeys(false),
   });
 };
 
 export const prefetchApiKeyManagement = () => {
   queryClient.prefetchQuery({
-    queryKey: ["api-key-list", { adminView: true }],
-    queryFn: () => getApiKeys({ adminView: true }),
+    queryKey: [API_KEYS_KEY, { all: true }],
+    queryFn: () => listApiKeys(true),
   });
 };
 
