@@ -11,7 +11,8 @@ import { getLicenseInfo } from "@/ee/licence/services/license-service.ts";
 import { getSsoProviders } from "@/ee/security/services/security-service.ts";
 import { getShares } from "@/features/share/services/share-service.ts";
 import { getApiKeys } from "@/ee/api-key";
-import { getAuditLogs } from "@/ee/audit/services/audit-service";
+import { getAuditEventTypes } from "@/features/audit-log/services/audit-log-service";
+import { AUDIT_LOG_KEY } from "@/features/audit-log/queries/audit-log-query";
 import { listVerifications } from "@/features/page-verification/services/page-verification-service";
 import { VERIFICATION_LIST_KEY } from "@/features/page-verification/queries/page-verification-query";
 import { getScimTokens } from "@/ee/scim/services/scim-token-service";
@@ -86,10 +87,9 @@ export const prefetchApiKeyManagement = () => {
 };
 
 export const prefetchAuditLogs = () => {
-  const params = { limit: 50 };
   queryClient.prefetchQuery({
-    queryKey: ["audit-logs", params],
-    queryFn: () => getAuditLogs(params),
+    queryKey: [AUDIT_LOG_KEY, "events"],
+    queryFn: getAuditEventTypes,
   });
 };
 

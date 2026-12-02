@@ -79,7 +79,7 @@ const WorkspaceApiKeys = lazyWithPrefetch(
 );
 const AiSettings = lazyWithPrefetch(() => import("@/ee/ai/pages/ai-settings.tsx"));
 const BasePage = lazyWithPrefetch(() => import("@/ee/base/pages/base-page.tsx"));
-const AuditLogs = lazyWithPrefetch(() => import("@/ee/audit/pages/audit-logs.tsx"));
+const AuditLogs = lazyWithPrefetch(() => import("@/features/audit-log/pages/audit-log-page.tsx"));
 const VerifiedPages = lazyWithPrefetch(
   () => import("@/features/page-verification/pages/verified-pages.tsx"),
 );
